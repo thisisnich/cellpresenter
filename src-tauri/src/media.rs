@@ -353,7 +353,7 @@ fn parse_rate(rate: &str) -> Option<f32> {
     match rate.split_once('/') {
         Some((n, d)) => {
             let (n, d) = (n.trim().parse::<f32>().ok()?, d.trim().parse::<f32>().ok()?);
-            (d > 0.0).then(|| n / d)
+            (d > 0.0).then_some(n / d)
         }
         None => rate.trim().parse().ok(),
     }
