@@ -122,6 +122,9 @@ jobs:
             exit 0
           fi
           printf 'removed %s\n' "${removed[@]}"
+          # Extracting leaves folders only their owner can open, and
+          # appimagetool refuses to pack those.
+          chmod -R a+rX squashfs-root
           curl -fsSL -o appimagetool \
             "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
           chmod +x appimagetool
