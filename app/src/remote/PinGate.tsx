@@ -6,7 +6,16 @@ const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
 
 // Ask for the 4-digit PIN shown in the console header. Checked against the
 // server before the remote opens.
-export function PinGate({ onPaired, reason }: { onPaired: () => void; reason?: "changed" }) {
+export function PinGate({
+  onPaired,
+  reason,
+  onCancel,
+}: {
+  onPaired: () => void;
+  reason?: "changed";
+  /** Go back without a PIN, where the page works without one. */
+  onCancel?: () => void;
+}) {
   const [digits, setDigits] = useState("");
   const [error, setError] = useState<string | null>(reason === "changed" ? t("remote.pinChanged") : null);
   const [checking, setChecking] = useState(false);
@@ -67,6 +76,11 @@ export function PinGate({ onPaired, reason }: { onPaired: () => void; reason?: "
           ),
         )}
       </div>
+      {onCancel && (
+        <button type="button" onClick={onCancel} className="cp-btn px-4 py-2">
+          {t("remote.pinCancel")}
+        </button>
+      )}
     </main>
   );
 }

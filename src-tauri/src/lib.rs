@@ -54,6 +54,10 @@ fn open_windows(app: &AppHandle, port: u16) -> tauri::Result<()> {
         .title("CellPresenter Console")
         .inner_size(1280.0, 800.0)
         .min_inner_size(800.0, 600.0)
+        // Tauri's own file-drop handler swallows every drag on macOS and
+        // Windows, so nothing could be dropped inside the page (a background
+        // on a slide, files on Media, panel tabs).
+        .disable_drag_drop_handler()
         .build()?;
     open_display(app, port)?;
     Ok(())

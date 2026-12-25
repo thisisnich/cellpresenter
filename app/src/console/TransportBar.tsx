@@ -89,11 +89,29 @@ export function TransportBar() {
           className="w-28 accent-[var(--cp-live)]"
         />
         <span className="w-10 font-mono text-[12px] text-cp-muted tabular-nums">{Math.round(scale * 100)}%</span>
+        <button
+          type="button"
+          disabled={disabled || !state.setlist_id}
+          onClick={() => send({ type: "prev_item" })}
+          title={t("transport.prevSongHelp")}
+          className="cp-btn"
+        >
+          {t("transport.prevSong")}
+        </button>
         <button type="button" disabled={disabled} onClick={() => send({ type: "prev" })} className="cp-btn px-4 font-semibold">
           {t("transport.prev")}
         </button>
         <button type="button" disabled={disabled} onClick={() => send({ type: "next" })} className="cp-btn-live" data-guide="next">
           {t("transport.next")}
+        </button>
+        <button
+          type="button"
+          disabled={disabled || !state.setlist_id}
+          onClick={() => send({ type: "next_item" })}
+          title={t("transport.nextSongHelp")}
+          className="cp-btn"
+        >
+          {t("transport.nextSong")}
         </button>
       </div>
     </footer>

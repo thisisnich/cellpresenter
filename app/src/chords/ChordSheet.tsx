@@ -18,6 +18,8 @@ export function ChordSheet({
   lyricsOnly = false,
   surface = "bg-cp-bg",
   onPick,
+  stripPrefs,
+  tail = true,
 }: {
   slides: SheetSlide[];
   /** Index of the live slide, or -1. */
@@ -28,10 +30,15 @@ export function ChordSheet({
   surface?: string;
   /** Clicking a slide puts it live (where this device may control). */
   onPick?: (index: number) => void;
+  /** Chord strip settings shared by several sheets on one page. */
+  stripPrefs?: ReturnType<typeof useStripPrefs>;
+  /** Leave room below, so the last slide can sit mid-screen. */
+  tail?: boolean;
 }) {
   const live = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const [strip, setStrip] = useStripPrefs();
+  const ownStrip = useStripPrefs();
+  const [strip, setStrip] = stripPrefs ?? ownStrip;
   // The song's chords in the order they first appear, for the shapes strip.
   const songChords = useMemo(
     () => [...new Set(slides.flatMap((s) => s.lines.flatMap((l) => l.chunks.flatMap((c) => (c.chord ? [c.chord] : [])))))],
@@ -43,7 +50,7 @@ export function ChordSheet({
   }, [current, slides]);
 
   return (
-    <div className="flex flex-col gap-1 pb-[40vh]" style={{ fontSize: `${17 * fontScale}px` }}>
+    <div className={`flex flex-col gap-1 ${tail ? "pb-[40vh]" : ""}`} style={{ fontSize: `${17 * fontScale}px` }}>
       {!lyricsOnly && songChords.length > 0 &&
         (strip.shown ? (
           <ChordStrip
@@ -63,7 +70,7 @@ export function ChordSheet({
       {slides.map((slide, i) => {
         const startsSection = i === 0 || slide.section !== slides[i - 1].section;
         const isLive = i === current;
-        const isNext = i === current + 1;
+        const isNext = current >= 0 && i === current + 1;
         return (
           <section
             key={i}

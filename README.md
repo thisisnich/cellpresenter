@@ -23,7 +23,7 @@ Introducing CellPresenter: a free worship lyrics presenter for cell groups and s
 - **Any screen is a display:** the projector window, a TV, or phones and tablets. Every screen shows the same layout. Press **F** on the Display (or double-click it) to fill the screen; **F** or **Esc** again brings the window back.
 - **Your look:** the **Screen** panel sets the font (five included), bold, ALL CAPS, colour, shadow, where the words sit (top, middle or lower third for livestreams) and the margins, for every screen at once.
 - **Phone remote:** scan a QR code, and your phone becomes the clicker and song picker. It's protected by a 4-digit PIN.
-- **Chords for musicians:** each musician opens the chords view on their own phone and picks their key and capo. The view follows the live slide, and tapping a chord shows the guitar shapes for it.
+- **Chords for musicians:** each musician opens the chords view on their own phone and picks their key and capo. The view follows the live slide, and tapping a chord shows the guitar shapes for it. **Whole setlist** puts every song on one page to practise from. With the PIN, a musician can change slides and songs from here too.
 - **Clickers and keyboard:** arrow keys, Space and Page Up/Down change slides, so most presentation clickers work too. **N** and **P** jump to the next or previous setlist item, and **B** blanks the screen.
 
 Starter songs (public-domain hymns) are included so you can try it straight away.

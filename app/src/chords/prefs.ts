@@ -10,6 +10,8 @@ interface SongPrefs {
 interface ViewPrefs {
   fontScale: number;
   lyricsOnly: boolean;
+  /** Every song of the setlist on one page, not just the one on air. */
+  wholeSetlist: boolean;
 }
 
 const VIEW_KEY = "cellpresenter.chords.view";
@@ -49,7 +51,7 @@ export function useSongPrefs(songId: string | null) {
 }
 
 export function useViewPrefs() {
-  const [prefs, setPrefs] = useState<ViewPrefs>(() => load(VIEW_KEY, { fontScale: 1, lyricsOnly: false }));
+  const [prefs, setPrefs] = useState<ViewPrefs>(() => load(VIEW_KEY, { fontScale: 1, lyricsOnly: false, wholeSetlist: false }));
   const update = useCallback(
     (change: Partial<ViewPrefs>) =>
       setPrefs((p) => {
